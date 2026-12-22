@@ -9,6 +9,7 @@
 - Скриншоты работы: `docs/screenshots/`
 <img width="1919" height="931" alt="image" src="https://github.com/user-attachments/assets/24b91e38-7f51-4118-8f85-e9658225bd67" />
 <img width="1920" height="930" alt="image" src="https://github.com/user-attachments/assets/98367e5e-24f5-48ae-8869-13f534664d98" />
+<img width="1905" height="928" alt="image" src="https://github.com/user-attachments/assets/66f2dee9-fd0b-4f57-91e2-58624239d1b3" />
 <img width="1919" height="929" alt="image" src="https://github.com/user-attachments/assets/d1170f7d-0beb-4bda-bd4e-9c39196d24b3" />
 <img width="1903" height="930" alt="image" src="https://github.com/user-attachments/assets/d169ac9f-e333-46b3-a613-2313e7c4f641" />
 <img width="1919" height="926" alt="image" src="https://github.com/user-attachments/assets/bc85ae2d-ca80-42ad-b178-62cab8cd2621" />
