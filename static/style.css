@@ -1,0 +1,122 @@
+:root {
+    --brand-primary: #81e981; /* Ваш пастельно-зеленый цвет */
+    --brand-hover: #63c463;   /* Чуть темнее для наведения */
+    --text-dark: #1e293b;
+    --sidebar-width: 260px;
+    --bg-color: #f4f7f6;      /* Светлый фон */
+  }
+  
+  body {
+    background-color: var(--bg-color) !important;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+  
+  /* --- Сайдбар (Боковое меню) --- */
+  .sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+  }
+  
+  .main-wrapper {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Навигация */
+  .sidebar .nav-link {
+    color: #64748b;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+  }
+  .sidebar .nav-link:hover {
+    background-color: #f1f5f9;
+    color: var(--text-dark);
+  }
+  .sidebar .nav-link.active {
+    background-color: var(--brand-primary);
+    color: #1a4d1a; /* Темно-зеленый текст для контраста */
+    font-weight: 600;
+  }
+  
+  /* --- Кнопки --- */
+  .btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #1a4d1a;
+    font-weight: 600;
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #1a4d1a;
+  }
+  .btn-outline-primary {
+    color: #4b5563;
+    border-color: var(--brand-primary);
+  }
+  .btn-outline-primary:hover {
+    background-color: var(--brand-primary);
+    color: #1a4d1a;
+  }
+  
+  /* --- Карточки --- */
+  .card {
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+  }
+  .shadow-sm {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  }
+  
+  /* --- Таблицы --- */
+  .table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  
+  /* --- Бейджи статусов --- */
+  .status-badge {
+    padding: 6px 12px;
+    border-radius: 50rem;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+  .status-normal { background: #e0f2fe; color: #0369a1; }
+  .status-delayed { background: #fee2e2; color: #b91c1c; }
+
+/* --- Фикс только для страниц без сайдбара (вход/регистрация) --- */
+body:not(:has(.sidebar)) .main-wrapper {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Если на странице входа/регистрации используется свой класс-обёртка */
+body.auth-page .main-wrapper {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Центрирование карточки входа/регистрации */
+body:not(:has(.sidebar)) .main-wrapper form,
+body:not(:has(.sidebar)) .main-wrapper .card {
+  margin-left: auto;
+  margin-right: auto;
+}

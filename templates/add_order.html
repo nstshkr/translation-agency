@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="mb-4 fw-bold text-center">Создание заказа</h3>
+                
+                <form method="POST" id="orderForm">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Клиент:</label>
+                        <select name="client_id" class="form-select" required>
+                            {% for c in clients %}
+                            <option value="{{ c.id }}">{{ c.client_name }} {% if c.company_name and c.company_name != '-' %}({{ c.company_name }}){% endif %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Название документа:</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Язык оригинала:</label>
+                            <select name="source_lang" id="source_lang" class="form-select" required>
+                                {% for l in languages %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Язык перевода:</label>
+                            <select name="target_lang" id="target_lang" class="form-select" required>
+                                {% for l in languages %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Объем (стр.):</label>
+                            <input type="number" name="volume" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Переводчик:</label>
+                            <select name="translator_id" id="translator_id" class="form-select" required>
+                                <option value="auto">Автоматически</option>
+                                {% for t in translators %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Статус:</label>
+                        <select name="status_id" class="form-select" required>
+                            {% for s in statuses %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="is_urgent" value="1" id="urgentCheck">
+                        <label class="form-check-label text-danger fw-bold" for="urgentCheck">Срочный заказ (наценка x1.5)</label>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary w-50 py-2">Сохранить</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary w-50 py-2">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="page-data" data-translator-langs='{{ translator_langs | tojson | safe }}'></div>
+
+<script>
+    const dataEl = document.getElementById('page-data');
+    const translatorLangs = JSON.parse(dataEl.dataset.translatorLangs);
+    
+    const srcSelect = document.getElementById('source_lang');
+    const tgtSelect = document.getElementById('target_lang');
+    const transSelect = document.getElementById('translator_id');
+
+    function validateTranslator() {
+        const tid = transSelect.value;
+        if (tid === 'auto' || !tid) return; 
+
+        const srcId = parseInt(srcSelect.value);
+        const tgtId = parseInt(tgtSelect.value);
+        const knownLangs = translatorLangs[tid] || [];
+        
+        let missingLangs = [];
+        if (!knownLangs.includes(srcId)) missingLangs.push(srcSelect.options[srcSelect.selectedIndex].text);
+        if (!knownLangs.includes(tgtId)) missingLangs.push(tgtSelect.options[tgtSelect.selectedIndex].text);
+
+        if (missingLangs.length > 0) {
+            const transName = transSelect.options[transSelect.selectedIndex].text;
+            const missingStr = missingLangs.join(', ');
+            const msg = `Вы уверены, что хотите назначить переводчика "${transName}"?\nОн не владеет языком(ами): ${missingStr}.`;
+            if (!confirm(msg)) transSelect.value = "auto"; 
+        }
+    }
+
+    transSelect.addEventListener('change', validateTranslator);
+    srcSelect.addEventListener('change', validateTranslator);
+    tgtSelect.addEventListener('change', validateTranslator);
+</script>
+{% endblock %}

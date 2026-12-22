@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm p-4" style="max-width: 450px; width: 100%;">
+        <h3 class="fw-bold text-center mb-4">Вход в систему</h3>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label text-muted small">Логин</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label text-muted small">Пароль</label>
+                <div class="input-group">
+                    <input type="password" name="password" id="loginPassword" class="form-control" required>
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('loginPassword', 'eyeIcon2')">
+                        <i class="bi bi-eye" id="eyeIcon2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill">Войти</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+</script>
+{% endblock %}

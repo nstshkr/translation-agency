@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="mb-4 fw-bold text-center">Редактирование профиля</h3>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Логин (для входа):</label>
+                        <input type="text" name="username" class="form-control" value="{{ user.username_caa_a_17_24 }}" required>
+                    </div>
+
+                    {% if session.role == 'client' %}
+                    <hr class="text-muted opacity-25 my-4">
+                    <h6 class="mb-3 text-muted text-uppercase fw-bold" style="font-size: 0.8rem;">Данные компании</h6>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">ФИО / Имя:</label>
+                        <input type="text" name="client_name" class="form-control" value="{{ user.client_name_caa_a_17_24 or '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Название компании:</label>
+                        <input type="text" name="company_name" class="form-control" value="{{ user.company_name_caa_a_17_24 or '-' }}" placeholder="Если физлицо, поставьте -">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Email:</label>
+                        <input type="email" name="client_email" class="form-control" value="{{ user.client_email_caa_a_17_24 or '' }}" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Телефон:</label>
+                        <input type="text" name="client_phone" class="form-control" value="{{ user.client_phone_caa_a_17_24 or '' }}" placeholder="+7 (999) 123-45-67">
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary w-50 py-2">Сохранить</button>
+                        <a href="{{ url_for('profile') }}" class="btn btn-secondary w-50 py-2">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

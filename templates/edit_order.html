@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="mb-4 fw-bold text-center">Редактирование заказа</h3>
+                
+                <form method="POST" id="editOrderForm">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Название документа:</label>
+                        <input type="text" name="title" class="form-control" value="{{ order.title }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Объем (страниц):</label>
+                        <input type="number" name="volume" class="form-control" min="1" value="{{ order.volume }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Переводчик:</label>
+                        <select name="translator_id" id="translator_id" class="form-select" required>
+                            <option value="auto">Автоматически (по языкам)</option>
+                            {% for t in translators %}
+                            <option value="{{ t.id }}" {% if t.id == order.translator_id %}selected{% endif %}>{{ t.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Статус:</label>
+                        <select name="status_id" class="form-select" required>
+                            {% for s in statuses %}
+                            <option value="{{ s.id }}" {% if s.id == order.status_id %}selected{% endif %}>{{ s.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary w-50 py-2">Сохранить</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary w-50 py-2">Назад</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- СКРЫТЫЙ БЛОК С ДАННЫМИ -->
+<div id="order-data" 
+     data-translator-langs='{{ translator_langs | tojson | safe }}'
+     data-src-id="{{ order.src_id }}"
+     data-tgt-id="{{ order.tgt_id }}"
+     data-initial-trans-id="{{ order.translator_id }}"
+     data-src-lang="{{ order.src_lang }}"
+     data-tgt-lang="{{ order.tgt_lang }}">
+</div>
+
+<script>
+    const orderData = document.getElementById('order-data').dataset;
+    const translatorLangs = JSON.parse(orderData.translatorLangs);
+    
+    const orderSrcLangId = parseInt(orderData.srcId);
+    const orderTgtLangId = parseInt(orderData.tgtId);
+    const initialTranslatorId = orderData.initialTransId;
+    const srcLangName = orderData.srcLang;
+    const tgtLangName = orderData.tgtLang;
+
+    const transSelect = document.getElementById('translator_id');
+
+    transSelect.addEventListener('change', function() {
+        const tid = this.value;
+        if (tid === 'auto') return;
+        if (tid === initialTranslatorId) return;
+
+        const knownLangs = translatorLangs[tid] || [];
+        
+        let missingLangs = [];
+        if (!knownLangs.includes(orderSrcLangId)) missingLangs.push(srcLangName);
+        if (!knownLangs.includes(orderTgtLangId)) missingLangs.push(tgtLangName);
+
+        if (missingLangs.length > 0) {
+            const transName = this.options[this.selectedIndex].text;
+            const missingStr = missingLangs.join(', '); // Объединяем через запятую
+            
+            const msg = `Вы уверены, что хотите изменить переводчика на "${transName}"?\nОн не владеет языком(ами): ${missingStr}.`;
+            
+            if (!confirm(msg)) {
+                this.value = initialTranslatorId; 
+            }
+        }
+    });
+</script>
+{% endblock %}
